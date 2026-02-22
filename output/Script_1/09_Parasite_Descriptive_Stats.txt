@@ -1,0 +1,10 @@
+=================================================================
+TABLE 9: PARASITE_DESCRIPTIVE_STATS
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	N	Mean_Nematods	SD_Nematods	SE_Nematods	Median_Nematods	Min_Nematods	Max_Nematods	Mean_Trematods	SD_Trematods	SE_Trematods	Median_Trematods	Min_Trematods	Max_Trematods	Mean_Total_Parasites	SD_Total_Parasites	SE_Total_Parasites	Median_Total_Parasites	Min_Total_Parasites	Max_Total_Parasites
+S. aurita	186	7	9.5	0.7	4	0	60	1.5	2.8	0.2	0	0	15	8.6	11.4	0.8	4	0	62
+S. maderensis	98	7.8	9.1	0.9	6	0	42	2.1	3.3	0.3	0	0	11	9.9	11.3	1.1	7	0	52
+
+=================================================================

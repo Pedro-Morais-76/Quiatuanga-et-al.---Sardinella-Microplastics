@@ -1,0 +1,60 @@
+=================================================================
+STATISTICAL SIGNIFICANCE ANALYSIS - Sardinella aurita
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+Species: Sardinella aurita
+Data file: MP_Parasites_SM_SA_2026.xlsx
+
+=================================================================
+
+SIGNIFICANCE CRITERIA
+-----------------------------------------------------------------
+A relationship is considered statistically significant if:
+  1.R² > 0.10 (explains at least 10% of variance)
+  2.p-value < 0.05 (statistically significant at α = 0.05)
+  3.Both criteria must be satisfied simultaneously
+
+References:
+  Cohen, J.(1988).Statistical Power Analysis.Lawrence Erlbaum.
+  Field, A.(2013).Discovering Statistics Using IBM SPSS.Sage.
+
+=================================================================
+
+SAMPLE SIZE INFORMATION
+-----------------------------------------------------------------
+Total sample size: 186
+Outliers identified: 11
+Clean sample size: 175
+
+=================================================================
+
+COMPREHENSIVE COMPARISON TABLE
+-----------------------------------------------------------------
+
+No  Relationship                 Model        R²      Adj R²    AIC        p-val    Sig?   | Model        R²      Adj R²    AIC        p-val    Sig?  
+                                 WITH OUTLIERS                                                | WITHOUT OUTLIERS                                            
+======================================================================================================================================= 
+1   Fibers vs Nematodes          Quadratic       0.078      0.068   1355.783 <.001    NO     | Linear          0.053      0.047   1097.492 0.002    NO    
+2   Fibers vs Trematodes         Linear          0.043      0.037    906.697 0.005    NO     | Quadratic       0.044      0.033    775.544 0.021    NO    
+3   Fibers vs Total_Parasites    Quadratic       0.079      0.069   1425.260 <.001    NO     | Linear          0.056      0.051   1177.562 0.002    NO    
+4   Fragments vs Nematodes       Linear          0.007      0.002   1367.640 0.253    NO     | Linear          0.050      0.044   1098.057 0.003    NO    
+5   Fragments vs Trematodes      Linear          0.012      0.006    912.584 0.140    NO     | Linear          0.031      0.026    775.822 0.019    NO    
+6   Fragments vs Total_Parasites Linear          0.009      0.004   1436.894 0.190    NO     | Linear          0.054      0.049   1177.955 0.002    NO    
+7   Total_MP vs Nematodes        Quadratic       0.076      0.066   1356.180 <.001    NO     | Linear          0.061      0.056   1095.969 <.001    NO    
+8   Total_MP vs Trematodes       Linear          0.046      0.040    906.127 0.003    NO     | Quadratic       0.052      0.041    774.077 0.010    NO    
+9   Total_MP vs Total_Parasites  Quadratic       0.077      0.067   1425.683 <.001    NO     | Linear          0.065      0.060   1175.915 <.001    NO    
+10  Total_Length vs Total_Parasites Quadratic       0.069      0.058   1427.403 0.001    NO     | Logarithmic     0.036      0.030   1181.274 0.012    NO    
+11  Total_Weight vs Total_Parasites Quadratic       0.084      0.074   1417.166 <.001    NO     | Logarithmic     0.029      0.024   1176.162 0.024    NO    
+12  Total_Length vs Total_Weight Power           0.967      0.966   -330.850 <.001    YES    | Power           0.968      0.967   -308.336 <.001    YES   
+
+=================================================================
+
+SUMMARY
+-----------------------------------------------------------------
+WITH outliers: 1 out of 12 significant (8.3%)
+WITHOUT outliers:  1 out of 12 significant (8.3%)
+
+=================================================================

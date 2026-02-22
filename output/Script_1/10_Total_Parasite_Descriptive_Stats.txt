@@ -1,0 +1,10 @@
+=================================================================
+TABLE 10: TOTAL_PARASITE_DESCRIPTIVE_STATS
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	N	Mean_Total_Parasites	SD_Total_Parasites	SE_Total_Parasites	Median_Total_Parasites	Min_Total_Parasites	Max_Total_Parasites
+S. aurita	186	8.6	11.4	0.8	4	0	62
+S. maderensis	98	9.9	11.3	1.1	7	0	52
+
+=================================================================

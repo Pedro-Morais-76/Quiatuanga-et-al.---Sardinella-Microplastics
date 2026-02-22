@@ -1,0 +1,10 @@
+=================================================================
+TABLE 11: FISH_MORPHOMETRICS
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	N	Mean_Length	SD_Length	SE_Length	Median_Length	Min_Length	Max_Length	Mean_Weight	SD_Weight	SE_Weight	Median_Weight	Min_Weight	Max_Weight
+S. aurita	186	24.9	4.1	0.3	23.95	17.8	34	149.8	77.9	5.7	122	42	309.12
+S. maderensis	98	29.9	4.2	0.4	31.5	21	35.5	248.3	94.5	9.5	284.5	77	399
+
+=================================================================

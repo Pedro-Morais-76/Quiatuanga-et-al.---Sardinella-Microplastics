@@ -1,0 +1,634 @@
+=================================================================
+ZERO-INFLATED MODEL ANALYSIS - COMPREHENSIVE SUMMARY
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+Project: Microplastic-Parasite Relationships
+Data file: MP_Parasites_SM_SA_2026.xlsx
+
+=================================================================
+METHODOLOGY
+=================================================================
+
+Zero-Inflated Models:
+  Models tested for each relationship:
+    1.Standard Poisson
+    2.Negative Binomial
+    3.Zero-Inflated Poisson (ZIP)
+    4.Zero-Inflated Negative Binomial (ZINB)
+    5.Hurdle Poisson
+    6.Hurdle Negative Binomial
+
+Model Selection:
+  - AIC (Akaike Information Criterion) - lower is better
+  - BIC (Bayesian Information Criterion) - lower is better
+
+References:
+  Lambert, D.(1992).Zero-inflated Poisson regression.Technometrics, 34(1), 1-14.
+  Zeileis, A., Kleiber, C., & Jackman, S.(2008).Regression models for count
+    data in R.Journal of Statistical Software, 27(8), 1-25.
+  Zuur, A.F., et al.(2009).Mixed Effects Models and Extensions in Ecology
+    with R.Springer.
+
+=================================================================
+MODEL COMPARISON TABLE
+=================================================================
+
+Relationship              Species              n           Zeros | Best Model      AIC      BIC
+---------------------------------------------------------------------------------------------------- 
+Nematodes ~ Fibers        S.maderensis               98    35.7% | ZINB         559.24   569.58
+Nematodes ~ Total_MP      S.maderensis               98    35.7% | ZINB         558.59   568.93
+Trematodes ~ Fibers       S.maderensis               98    56.1% | ZINB         351.08   361.42
+Trematodes ~ Total_MP     S.maderensis               98    56.1% | NEGBIN       349.29   357.04
+Total_Parasites ~ Fibers  S.maderensis               98    35.7% | ZINB         592.10   602.44
+Total_Parasites ~ Total_MP S.maderensis               98    35.7% | ZINB         591.22   601.56
+Nematodes ~ Fibers        S.aurita                  186    17.2% | NEGBIN      1108.70  1118.38
+Nematodes ~ Total_MP      S.aurita                  186    17.2% | NEGBIN      1108.37  1118.04
+Trematodes ~ Fibers       S.aurita                  186    51.1% | HURDLE_NB    607.56   620.47
+Trematodes ~ Total_MP     S.aurita                  186    51.1% | HURDLE_NB    606.87   619.77
+Total_Parasites ~ Fibers  S.aurita                  186    17.2% | NEGBIN      1172.53  1182.21
+Total_Parasites ~ Total_MP S.aurita                  186    17.2% | NEGBIN      1172.11  1181.78
+
+=================================================================
+DETAILED MODEL RESULTS
+=================================================================
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Nematodes ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 35 (35.7%)
+
+Model Comparison:
+  POISSON             :  AIC =  1195.58 | BIC =  1200.75
+  NEGBIN              :  AIC =   582.18 | BIC =   589.94
+  ZIP                 :  AIC =   727.71 | BIC =   735.46
+  ZINB                :  AIC =   559.24 | BIC =   569.58 ***BEST***
+  HURDLE_POIS         :  AIC =   727.71 | BIC =   735.46
+  HURDLE_NB           :  AIC =   559.58 | BIC =   569.92
+
+Best Model: ZINB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+zeroinfl(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8711 -0.8680 -0.2028  0.6249  3.0011 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  2.35959    0.11317  20.851  < 2e-16 ***
+Fibers       0.03422    0.01991   1.718 0.085712 .  
+Log(theta)   0.84487    0.24923   3.390 0.000699 ***
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -0.6406     0.2205  -2.905  0.00367 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 2.3277 
+Number of iterations in BFGS optimization: 15 
+Log-likelihood: -275.6 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Nematodes ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 35 (35.7%)
+
+Model Comparison:
+  POISSON             :  AIC =  1174.40 | BIC =  1179.57
+  NEGBIN              :  AIC =   577.92 | BIC =   585.68
+  ZIP                 :  AIC =   725.21 | BIC =   732.97
+  ZINB                :  AIC =   558.59 | BIC =   568.93 ***BEST***
+  HURDLE_POIS         :  AIC =   725.21 | BIC =   732.97
+  HURDLE_NB           :  AIC =   559.07 | BIC =   569.41
+
+Best Model: ZINB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+zeroinfl(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8717 -0.8680 -0.2251  0.6225  3.1170 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  2.31965    0.12375  18.745  < 2e-16 ***
+Total_MP     0.03905    0.02126   1.837 0.066244 .  
+Log(theta)   0.84926    0.25135   3.379 0.000728 ***
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -0.6443     0.2214   -2.91  0.00361 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 2.3379 
+Number of iterations in BFGS optimization: 10 
+Log-likelihood: -275.3 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Trematodes ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 55 (56.1%)
+
+Model Comparison:
+  POISSON             :  AIC =   565.67 | BIC =   570.84
+  NEGBIN              :  AIC =   352.47 | BIC =   360.22
+  ZIP                 :  AIC =   381.18 | BIC =   388.93
+  ZINB                :  AIC =   351.08 | BIC =   361.42 ***BEST***
+  HURDLE_POIS         :  AIC =   381.25 | BIC =   389.01
+  HURDLE_NB           :  AIC =   351.68 | BIC =   362.02
+
+Best Model: ZINB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+zeroinfl(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.5998 -0.5908 -0.5908  0.2263  2.6513 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.27347    0.23549   5.408 6.38e-08 ***
+Fibers       0.02959    0.03136   0.944    0.345    
+Log(theta)   0.25794    0.55911   0.461    0.645    
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -0.1242     0.3603  -0.345     0.73
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 1.2943 
+Number of iterations in BFGS optimization: 10 
+Log-likelihood: -171.5 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Trematodes ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 55 (56.1%)
+
+Model Comparison:
+  POISSON             :  AIC =   556.02 | BIC =   561.19
+  NEGBIN              :  AIC =   349.29 | BIC =   357.04 ***BEST***
+  ZIP                 :  AIC =   380.47 | BIC =   388.22
+  ZINB                :  AIC =   350.20 | BIC =   360.54
+  HURDLE_POIS         :  AIC =   380.60 | BIC =   388.36
+  HURDLE_NB           :  AIC =   351.43 | BIC =   361.77
+
+Best Model: NEGBIN
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+glm.nb(formula = formula_count, data = clean_data, init.theta = 0.322467302, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  0.22110    0.22555   0.980 0.326944    
+Total_MP     0.16809    0.04411   3.811 0.000138 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.3225) family taken to be 1)
+
+    Null deviance: 90.733  on 97  degrees of freedom
+Residual deviance: 84.836  on 96  degrees of freedom
+AIC: 349.29
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.3225 
+          Std. Err.:  0.0728 
+Warning while fitting theta: alternation limit reached 
+
+ 2 x log-likelihood:  -343.2890 
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Total_Parasites ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 35 (35.7%)
+
+Model Comparison:
+  POISSON             :  AIC =  1473.10 | BIC =  1478.27
+  NEGBIN              :  AIC =  1475.00 | BIC =  1482.76
+  ZIP                 :  AIC =   841.29 | BIC =   849.05
+  ZINB                :  AIC =   592.10 | BIC =   602.44 ***BEST***
+  HURDLE_POIS         :  AIC =   841.29 | BIC =   849.05
+  HURDLE_NB           :  AIC =   592.34 | BIC =   602.68
+
+Best Model: ZINB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+zeroinfl(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8526 -0.8506 -0.2410  0.5853  2.5676 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  2.61594    0.11474  22.798  < 2e-16 ***
+Fibers       0.02973    0.02002   1.485  0.13752    
+Log(theta)   0.73151    0.23284   3.142  0.00168 ** 
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -0.6299     0.2183  -2.886   0.0039 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 2.0782 
+Number of iterations in BFGS optimization: 16 
+Log-likelihood: -292.1 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella maderensis: Total_Parasites ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  98
+Zeros: 35 (35.7%)
+
+Model Comparison:
+  POISSON             :  AIC =  1441.90 | BIC =  1447.07
+  NEGBIN              :  AIC =  1443.83 | BIC =  1451.59
+  ZIP                 :  AIC =   836.01 | BIC =   843.77
+  ZINB                :  AIC =   591.22 | BIC =   601.56 ***BEST***
+  HURDLE_POIS         :  AIC =   836.01 | BIC =   843.77
+  HURDLE_NB           :  AIC =   591.57 | BIC =   601.91
+
+Best Model: ZINB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+zeroinfl(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8545 -0.8520 -0.2311  0.6239  2.6817 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  2.57043    0.12564  20.458  < 2e-16 ***
+Total_MP     0.03652    0.02171   1.682  0.09257 .  
+Log(theta)   0.74202    0.23470   3.162  0.00157 ** 
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -0.6324     0.2188   -2.89  0.00386 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 2.1002 
+Number of iterations in BFGS optimization: 13 
+Log-likelihood: -291.6 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Nematodes ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 32 (17.2%)
+
+Model Comparison:
+  POISSON             :  AIC =  2226.94 | BIC =  2233.39
+  NEGBIN              :  AIC =  1108.70 | BIC =  1118.38 ***BEST***
+  ZIP                 :  AIC =  1959.59 | BIC =  1969.27
+  ZINB                :  AIC =  1110.70 | BIC =  1123.60
+  HURDLE_POIS         :  AIC =  1959.68 | BIC =  1969.36
+  HURDLE_NB           :  AIC =  1112.25 | BIC =  1125.15
+
+Best Model: NEGBIN
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+glm.nb(formula = formula_count, data = clean_data, init.theta = 0.7082020344, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.69592    0.12747  13.305   <2e-16 ***
+Fibers       0.09091    0.03580   2.539   0.0111 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.7082) family taken to be 1)
+
+    Null deviance: 218.88  on 185  degrees of freedom
+Residual deviance: 210.84  on 184  degrees of freedom
+AIC: 1108.7
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.7082 
+          Std. Err.:  0.0829 
+
+ 2 x log-likelihood:  -1102.7010 
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Nematodes ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 32 (17.2%)
+
+Model Comparison:
+  POISSON             :  AIC =  2223.11 | BIC =  2229.56
+  NEGBIN              :  AIC =  1108.37 | BIC =  1118.04 ***BEST***
+  ZIP                 :  AIC =  1957.06 | BIC =  1966.74
+  ZINB                :  AIC =  1110.37 | BIC =  1123.27
+  HURDLE_POIS         :  AIC =  1957.16 | BIC =  1966.83
+  HURDLE_NB           :  AIC =  1112.05 | BIC =  1124.95
+
+Best Model: NEGBIN
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+glm.nb(formula = formula_count, data = clean_data, init.theta = 0.709678122, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.68727    0.12793  13.189  < 2e-16 ***
+Total_MP     0.09207    0.03539   2.602  0.00928 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.7097) family taken to be 1)
+
+    Null deviance: 219.23  on 185  degrees of freedom
+Residual deviance: 210.83  on 184  degrees of freedom
+AIC: 1108.4
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.7097 
+          Std. Err.:  0.0832 
+
+ 2 x log-likelihood:  -1102.3670 
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Trematodes ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 95 (51.1%)
+
+Model Comparison:
+  POISSON             :  AIC =   862.57 | BIC =   869.03
+  NEGBIN              :  AIC =   607.81 | BIC =   617.49
+  ZIP                 :  AIC =   707.35 | BIC =   717.03
+  ZINB                :  AIC =   609.81 | BIC =   622.72
+  HURDLE_POIS         :  AIC =   708.04 | BIC =   717.71
+  HURDLE_NB           :  AIC =   607.56 | BIC =   620.47 ***BEST***
+
+Best Model: HURDLE_NB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+hurdle(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+     Min       1Q   Median       3Q      Max 
+-0.58448 -0.56283 -0.45466 -0.06041  5.62502 
+
+Count model coefficients (truncated negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)  
+(Intercept) -1.51348    3.16360  -0.478   0.6324  
+Fibers       0.16214    0.07839   2.069   0.0386 *
+Log(theta)  -2.74028    3.47717  -0.788   0.4307  
+Zero hurdle model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept) -0.04302    0.14668  -0.293    0.769
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta: count = 0.0646
+Number of iterations in BFGS optimization: 24 
+Log-likelihood: -299.8 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Trematodes ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 95 (51.1%)
+
+Model Comparison:
+  POISSON             :  AIC =   860.53 | BIC =   866.98
+  NEGBIN              :  AIC =   607.20 | BIC =   616.88
+  ZIP                 :  AIC =   704.41 | BIC =   714.09
+  ZINB                :  AIC =   609.20 | BIC =   622.11
+  HURDLE_POIS         :  AIC =   705.04 | BIC =   714.72
+  HURDLE_NB           :  AIC =   606.87 | BIC =   619.77 ***BEST***
+
+Best Model: HURDLE_NB
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+hurdle(formula = formula_zi, data = clean_data, dist = "negbin")
+
+Pearson residuals:
+     Min       1Q   Median       3Q      Max 
+-0.59248 -0.56929 -0.45512 -0.06987  5.81563 
+
+Count model coefficients (truncated negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)  
+(Intercept) -1.35182    2.50573  -0.539   0.5895  
+Total_MP     0.17304    0.07831   2.210   0.0271 *
+Log(theta)  -2.50543    2.81114  -0.891   0.3728  
+Zero hurdle model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept) -0.04302    0.14668  -0.293    0.769
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta: count = 0.0816
+Number of iterations in BFGS optimization: 23 
+Log-likelihood: -299.4 on 4 Df
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Total_Parasites ~ Fibers
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 32 (17.2%)
+
+Model Comparison:
+  POISSON             :  AIC =  2621.99 | BIC =  2628.44
+  NEGBIN              :  AIC =  1172.53 | BIC =  1182.21 ***BEST***
+  ZIP                 :  AIC =  2260.52 | BIC =  2270.20
+  ZINB                :  AIC =  1174.53 | BIC =  1187.44
+  HURDLE_POIS         :  AIC =  2260.55 | BIC =  2270.22
+  HURDLE_NB           :  AIC =  1177.69 | BIC =  1190.59
+
+Best Model: NEGBIN
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+glm.nb(formula = formula_count, data = clean_data, init.theta = 0.6634358784, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.88040    0.13014  14.449  < 2e-16 ***
+Fibers       0.09570    0.03665   2.611  0.00903 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.6634) family taken to be 1)
+
+    Null deviance: 221.38  on 185  degrees of freedom
+Residual deviance: 212.98  on 184  degrees of freedom
+AIC: 1172.5
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.6634 
+          Std. Err.:  0.0756 
+
+ 2 x log-likelihood:  -1166.5340 
+
+
+-----------------------------------------------------------------
+Sardinella aurita: Total_Parasites ~ Total_MP
+-----------------------------------------------------------------
+
+Sample size:  186
+Zeros: 32 (17.2%)
+
+Model Comparison:
+  POISSON             :  AIC =  2616.24 | BIC =  2622.69
+  NEGBIN              :  AIC =  1172.11 | BIC =  1181.78 ***BEST***
+  ZIP                 :  AIC =  2256.61 | BIC =  2266.29
+  ZINB                :  AIC =  1174.11 | BIC =  1187.01
+  HURDLE_POIS         :  AIC =  2256.64 | BIC =  2266.32
+  HURDLE_NB           :  AIC =  1177.41 | BIC =  1190.31
+
+Best Model: NEGBIN
+
+Model Summary:
+-------------------------------------------------- 
+
+Call:
+glm.nb(formula = formula_count, data = clean_data, init.theta = 0.6651512763, 
+    link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.86940    0.13059  14.315   <2e-16 ***
+Total_MP     0.09752    0.03622   2.692   0.0071 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.6652) family taken to be 1)
+
+    Null deviance: 221.82  on 185  degrees of freedom
+Residual deviance: 212.98  on 184  degrees of freedom
+AIC: 1172.1
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.6652 
+          Std. Err.:  0.0759 
+
+ 2 x log-likelihood:  -1166.1050 
+
+
+=================================================================
+INTERPRETATION GUIDE
+=================================================================
+
+Model Types:
+
+1.Standard Poisson:
+   - Assumes variance = mean
+   - Use when:  No zero-inflation, no overdispersion
+
+2.Negative Binomial:
+   - Handles overdispersion (variance > mean)
+   - Use when: Overdispersed but not zero-inflated
+
+3.Zero-Inflated Poisson (ZIP):
+   - Two processes: structural zeros + Poisson counts
+   - Use when:  Excess zeros, variance ≈ mean
+
+4.Zero-Inflated Negative Binomial (ZINB):
+   - Two processes: structural zeros + overdispersed counts
+   - Use when: Excess zeros AND overdispersion
+
+5.Hurdle Poisson:
+   - Two parts: presence/absence + count (if present)
+   - Use when: Clear distinction between zero and non-zero
+
+6.Hurdle Negative Binomial:
+   - Two parts:  presence/absence + overdispersed count
+
+=================================================================
+RECOMMENDATIONS
+=================================================================
+
+Model Selection Summary:
+  HURDLE_NB           : 2 relationships
+  NEGBIN              : 5 relationships
+  ZINB                : 5 relationships
+
+=================================================================

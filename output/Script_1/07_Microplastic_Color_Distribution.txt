@@ -1,0 +1,10 @@
+=================================================================
+TABLE 7: MICROPLASTIC_COLOR_DISTRIBUTION
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	Black_n	Black_pct	Blue_n	Blue_pct	Purple_n	Purple_pct	Red_n	Red_pct	White_n	White_pct	Total_All_Colors
+S. aurita	50	11.1	212	47	23	5.1	78	17.3	88	19.5	451
+S. maderensis	13	6	79	36.4	19	8.8	72	33.2	34	15.7	217
+
+=================================================================

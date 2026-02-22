@@ -1,0 +1,390 @@
+MICROPLASTIC AND PARASITE ANALYSIS - Sardinella maderensis
+Analysis Type: WITH Outliers
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+Species: Sardinella maderensis
+Data file: MP_Parasites_SM_SA_2026.xlsx
+
+NOTE: Outliers are INCLUDED in regression calculations
+
+=================================================================
+
+STATISTICAL METHODS
+-----------------------------------------------------------------
+Model Selection:
+  Akaike, H.(1974).IEEE Transactions on Automatic Control, 19(6), 716-723.
+  - AIC used for model selection (lower AIC indicates better fit)
+
+Regression Analysis:
+  Zar, J.H.(2010).Biostatistical Analysis (5th ed.).Pearson.
+  - Linear, Quadratic, Logarithmic, Exponential, and Power models tested
+
+Significance Testing:
+  - R² > 0.10 AND p-value < 0.05 required for significance
+  Cohen, J.(1988).Statistical Power Analysis.Lawrence Erlbaum.
+
+R² vs Adjusted R²:
+  - R²: Proportion of variance explained by the model
+  - Adjusted R²:  R² adjusted for number of predictors (more conservative)
+  - Adjusted R² preferred for model comparison
+
+=================================================================
+
+
+1.Fibers vs Nematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.284
+   Adjusted R²: 0.268
+   AIC: 684.392
+   P-value: 1.32e-07
+   Equation: y = 3.927 + 2.453x + -0.056x²
+
+   All models tested:
+   - Linear:
+     R² = 0.171
+     Adjusted R² = 0.162
+     AIC = 696.684
+     P-value = 2.3e-05
+     Equation: y = 5.937 + 0.907x
+   - Quadratic:
+     R² = 0.284
+     Adjusted R² = 0.268
+     AIC = 684.392
+     P-value = 1.32e-07
+     Equation: y = 3.927 + 2.453x + -0.056x²
+
+
+2.Fibers vs Trematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.080
+   Adjusted R²: 0.061
+   AIC: 509.329
+   P-value: 0.0188
+   Equation: y = 1.359 + 0.444x + -0.009x²
+
+   All models tested:
+   - Linear:
+     R² = 0.057
+     Adjusted R² = 0.047
+     AIC = 509.800
+     P-value = 0.0182
+     Equation: y = 1.69 + 0.189x
+   - Quadratic:
+     R² = 0.080
+     Adjusted R² = 0.061
+     AIC = 509.329
+     P-value = 0.0188
+     Equation: y = 1.359 + 0.444x + -0.009x²
+
+
+3.Fibers vs Total_Parasites
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.256
+   Adjusted R²: 0.241
+   AIC: 732.169
+   P-value: 7.7e-07
+   Equation: y = 5.285 + 2.897x + -0.066x²
+
+   All models tested:
+   - Linear:
+     R² = 0.159
+     Adjusted R² = 0.150
+     AIC = 742.224
+     P-value = 4.72e-05
+     Equation: y = 7.627 + 1.096x
+   - Quadratic:
+     R² = 0.256
+     Adjusted R² = 0.241
+     AIC = 732.169
+     P-value = 7.7e-07
+     Equation: y = 5.285 + 2.897x + -0.066x²
+
+
+4.Fragments vs Nematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Linear
+   R²: 0.036
+   Adjusted R²: 0.026
+   AIC: 711.485
+   P-value: 0.0615
+   Equation: y = 7.247 + 1.595x
+
+   All models tested:
+   - Linear:
+     R² = 0.036
+     Adjusted R² = 0.026
+     AIC = 711.485
+     P-value = 0.0615
+     Equation: y = 7.247 + 1.595x
+   - Quadratic:
+     R² = 0.039
+     Adjusted R² = 0.019
+     AIC = 713.143
+     P-value = 0.149
+     Equation: y = 7.139 + 2.993x + -0.307x²
+
+
+5.Fragments vs Trematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Linear
+   R²: 0.073
+   Adjusted R²: 0.063
+   AIC: 508.140
+   P-value: 0.00729
+   Equation: y = 1.789 + 0.819x
+
+   All models tested:
+   - Linear:
+     R² = 0.073
+     Adjusted R² = 0.063
+     AIC = 508.140
+     P-value = 0.00729
+     Equation: y = 1.789 + 0.819x
+   - Quadratic:
+     R² = 0.086
+     Adjusted R² = 0.067
+     AIC = 508.716
+     P-value = 0.014
+     Equation: y = 1.711 + 1.826x + -0.221x²
+
+
+6.Fragments vs Total_Parasites
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Linear
+   R²: 0.052
+   Adjusted R²: 0.043
+   AIC: 753.929
+   P-value: 0.0233
+   Equation: y = 9.036 + 2.414x
+
+   All models tested:
+   - Linear:
+     R² = 0.052
+     Adjusted R² = 0.043
+     AIC = 753.929
+     P-value = 0.0233
+     Equation: y = 9.036 + 2.414x
+   - Quadratic:
+     R² = 0.059
+     Adjusted R² = 0.039
+     AIC = 755.271
+     P-value = 0.0562
+     Equation: y = 8.85 + 4.819x + -0.528x²
+
+
+7.Total_MP vs Nematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.374
+   Adjusted R²: 0.361
+   AIC: 671.200
+   P-value: 2.21e-10
+   Equation: y = 2.487 + 2.814x + -0.066x²
+
+   All models tested:
+   - Linear:
+     R² = 0.214
+     Adjusted R² = 0.206
+     AIC = 691.511
+     P-value = 1.65e-06
+     Equation: y = 5.357 + 1.012x
+   - Quadratic:
+     R² = 0.374
+     Adjusted R² = 0.361
+     AIC = 671.200
+     P-value = 2.21e-10
+     Equation: y = 2.487 + 2.814x + -0.066x²
+
+
+8.Total_MP vs Trematodes
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.164
+   Adjusted R²: 0.147
+   AIC: 499.922
+   P-value: 0.000197
+   Equation: y = 0.806 + 0.673x + -0.016x²
+
+   All models tested:
+   - Linear:
+     R² = 0.095
+     Adjusted R² = 0.085
+     AIC = 505.759
+     P-value = 0.00203
+     Equation: y = 1.49 + 0.244x
+   - Quadratic:
+     R² = 0.164
+     Adjusted R² = 0.147
+     AIC = 499.922
+     P-value = 0.000197
+     Equation: y = 0.806 + 0.673x + -0.016x²
+
+
+9.Total_MP vs Total_Parasites
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.366
+   Adjusted R²: 0.353
+   AIC: 716.536
+   P-value: 3.94e-10
+   Equation: y = 3.293 + 3.487x + -0.082x²
+
+   All models tested:
+   - Linear:
+     R² = 0.210
+     Adjusted R² = 0.201
+     AIC = 736.150
+     P-value = 2.13e-06
+     Equation: y = 6.847 + 1.256x
+   - Quadratic:
+     R² = 0.366
+     Adjusted R² = 0.353
+     AIC = 716.536
+     P-value = 3.94e-10
+     Equation: y = 3.293 + 3.487x + -0.082x²
+
+
+10.Total_Length vs Total_Parasites
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Logarithmic
+   R²: 0.083
+   Adjusted R²: 0.074
+   AIC: 750.694
+   P-value: 0.00396
+   Equation: y = -63.274 + 21.597log(x)
+
+   All models tested:
+   - Linear:
+     R² = 0.080
+     Adjusted R² = 0.070
+     AIC = 751.054
+     P-value = 0.00481
+     Equation: y = -12.86 + 0.76x
+   - Quadratic:
+     R² = 0.091
+     Adjusted R² = 0.072
+     AIC = 751.820
+     P-value = 0.0105
+     Equation: y = -80.782 + 5.696x + -0.087x²
+   - Logarithmic:
+     R² = 0.083
+     Adjusted R² = 0.074
+     AIC = 750.694
+     P-value = 0.00396
+     Equation: y = -63.274 + 21.597log(x)
+
+
+11.Total_Weight vs Total_Parasites
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Quadratic
+   R²: 0.114
+   Adjusted R²: 0.095
+   AIC: 749.396
+   P-value: 0.00326
+   Equation: y = -12.353 + 0.195x + 0x²
+
+   All models tested:
+   - Linear:
+     R² = 0.063
+     Adjusted R² = 0.054
+     AIC = 752.795
+     P-value = 0.0124
+     Equation: y = 2.388 + 0.03x
+   - Quadratic:
+     R² = 0.114
+     Adjusted R² = 0.095
+     AIC = 749.396
+     P-value = 0.00326
+     Equation: y = -12.353 + 0.195x + 0x²
+   - Logarithmic:
+     R² = 0.083
+     Adjusted R² = 0.073
+     AIC = 750.746
+     P-value = 0.00407
+     Equation: y = -26.433 + 6.708log(x)
+
+
+12.Total_Length vs Total_Weight
+------------------------------------------------------------ 
+   Sample size (n): 98
+   Best Model: Power
+   R²: 0.973
+   Adjusted R²: 0.972
+   AIC: -210.574
+   P-value: <2e-16
+   Equation: ln(y) = -5.31 + 3.166ln(x)
+
+   All models tested:
+   - Linear:
+     R² = 0.945
+     Adjusted R² = 0.945
+     AIC = 890.151
+     P-value = <2e-16
+     Equation: y = -403.37 + 21.775x
+   - Quadratic:
+     R² = 0.947
+     Adjusted R² = 0.946
+     AIC = 887.985
+     P-value = <2e-16
+     Equation: y = -151.429 + 3.469x + 0.324x²
+   - Logarithmic:
+     R² = 0.935
+     Adjusted R² = 0.935
+     AIC = 905.987
+     P-value = <2e-16
+     Equation: y = -1793.749 + 602.739log(x)
+   - Exponential:
+     R² = 0.965
+     Adjusted R² = 0.965
+     AIC = -187.958
+     P-value = <2e-16
+     Equation: ln(y) = 2.023 + 0.113x
+   - Power:
+     R² = 0.973
+     Adjusted R² = 0.972
+     AIC = -210.574
+     P-value = <2e-16
+     Equation: ln(y) = -5.31 + 3.166ln(x)
+
+
+=================================================================
+SUMMARY TABLE
+=================================================================
+
+Significance Criteria:  R² > 0.10 AND p-value < 0.05
+
+No  Relationship                 Best Model   R²      Adj R²    AIC        p-val  Equation                                 Signif  
+------------------------------------------------------------------------------------------------------------------------------------------------- 
+1   Fibers vs Nematodes          Quadratic       0.284      0.268    684.392 <.001  y = 3.927 + 2.453x + -0.056x²           YES     
+2   Fibers vs Trematodes         Quadratic       0.080      0.061    509.329 0.019  y = 1.359 + 0.444x + -0.009x²           NO      
+3   Fibers vs Total_Parasites    Quadratic       0.256      0.241    732.169 <.001  y = 5.285 + 2.897x + -0.066x²           YES     
+4   Fragments vs Nematodes       Linear          0.036      0.026    711.485 0.062  y = 7.247 + 1.595x                       NO      
+5   Fragments vs Trematodes      Linear          0.073      0.063    508.140 0.007  y = 1.789 + 0.819x                       NO      
+6   Fragments vs Total_Parasites Linear          0.052      0.043    753.929 0.023  y = 9.036 + 2.414x                       NO      
+7   Total_MP vs Nematodes        Quadratic       0.374      0.361    671.200 <.001  y = 2.487 + 2.814x + -0.066x²           YES     
+8   Total_MP vs Trematodes       Quadratic       0.164      0.147    499.922 <.001  y = 0.806 + 0.673x + -0.016x²           YES     
+9   Total_MP vs Total_Parasites  Quadratic       0.366      0.353    716.536 <.001  y = 3.293 + 3.487x + -0.082x²           YES     
+10  Total_Length vs Total_Parasites Logarithmic     0.083      0.074    750.694 0.004  y = -63.274 + 21.597log(x)               NO      
+11  Total_Weight vs Total_Parasites Quadratic       0.114      0.095    749.396 0.003  y = -12.353 + 0.195x + 0x²              YES     
+12  Total_Length vs Total_Weight Power           0.973      0.972   -210.574 <.001  ln(y) = -5.31 + 3.166ln(x)               YES     
+
+Total Significant Relationships: 7 out of 12 (58.3%)
+
+=================================================================

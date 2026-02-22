@@ -1,0 +1,801 @@
+=================================================================
+BEST ANALYTICAL APPROACH RECOMMENDATIONS
+Species: Sardinella aurita
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+Data file: MP_Parasites_SM_SA_2026.xlsx
+
+=================================================================
+DECISION FRAMEWORK
+=================================================================
+
+This report evaluates each variable pair through a systematic
+four-step decision process:
+
+STEP 1: OUTLIER DETECTION
+  Decision: Should outlier detection be implemented?
+  Criteria:
+    - YES: If >5% of observations are outliers in either variable
+    - NO: If <5% outliers in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+  Decision: Should zero-inflated models be used?
+  Criteria:
+    - YES:  Observed zeros exceed Poisson expectation + 10%
+    - CONSIDER: >30% zeros but within Poisson expectation
+    - NO:  <30% zeros
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION
+  Decision: Should outliers be included or excluded?
+  Criteria:
+    - EXCLUDE: If delta-R2 > 0.05 AND delta-AIC > 2 (improvement)
+    - INCLUDE: If delta-R2 < -0.05 AND delta-AIC < -2 (worse without)
+    - EITHER: If minimal difference (default to INCLUDE)
+
+STEP 4: MODEL SELECTION
+  Decision: Standard regression or zero-inflated model?
+  Criteria:
+    - Zero-inflated: If delta-AIC > 2 vs standard regression
+    - Standard: Otherwise
+  Model types:  Linear, Quadratic, Logarithmic, Exponential, Power
+  ZI models: ZIP, ZINB, Hurdle Poisson, Hurdle NB
+
+=================================================================
+UNDERSTANDING OUTLIER DECISIONS
+=================================================================
+
+When outliers are detected, three possible decisions are made:
+
++-------------------------------------------------------------------+
+| 1.OUTLIERS EXCLUDED (improved fit)                              |
++-------------------------------------------------------------------+
+| When:  delta-R2 > +0.05 AND delta-AIC > +2                        |
+|                                                                   |
+| Meaning:                                                           |
+|   - Removing outliers SIGNIFICANTLY IMPROVES model fit           |
+|   - Outliers may represent measurement errors or extreme cases   |
+|   - Core biological relationship is clearer without them         |
+|                                                                   |
+| Example:                                                          |
+|   WITH outliers:      R2 = 0.15, AIC = 150                        |
+|   WITHOUT outliers:   R2 = 0.32, AIC = 135                        |
+|   Decision:  EXCLUDE (delta-R2 = +0.17, delta-AIC = +15)          |
+|                                                                   |
+| Interpretation:                                                   |
+|   Outliers obscure the underlying pattern.Removing them           |
+|   reveals a stronger, more reliable relationship.              |
+|                                                                   |
+| Manuscript text:                                                  |
+|   'Outliers were excluded from analysis as their removal          |
+|   significantly improved model fit (delta-R2 = +0.17,             |
+|   delta-AIC = +15), suggesting they represented edge cases        |
+|   not reflective of the core biological relationship.'            |
++-------------------------------------------------------------------+
+
++-------------------------------------------------------------------+
+| 2.OUTLIERS INCLUDED (better fit)                                  |
++-------------------------------------------------------------------+
+| When: delta-R2 < -0.05 AND delta-AIC < -2                         |
+|                                                                   |
+| Meaning:                                                          |
+|   - Including outliers produces a BETTER model                   |
+|   - Outliers contain important biological information            |
+|   - Removing them LOSES explanatory power                        |
+|                                                                   |
+| Example:                                                          |
+|   WITH outliers:    R2 = 0.35, AIC = 120                         |
+|   WITHOUT outliers: R2 = 0.22, AIC = 135                         |
+|   Decision: INCLUDE (delta-R2 = -0.13, delta-AIC = -15)          |
+|                                                                   |
+| Interpretation:                                                   |
+|   'Outliers' represent genuine biological variation at the       |
+|   extremes.They are integral to understanding the full range    |
+|   of the ecological relationship.                     |
+|                                                                   |
+| Manuscript text:                                                  |
+|   'Outliers were retained in the analysis as their exclusion     |
+|   significantly reduced model fit (delta-R2 = -0.13,             |
+|   delta-AIC = -15), suggesting these values represent genuine    |
+|   biological variation rather than measurement errors.'          |
++-------------------------------------------------------------------+
+
++-------------------------------------------------------------------+
+| 3.OUTLIERS KEPT (minimal impact)                                |
++-------------------------------------------------------------------+
+| When: |delta-R2| < 0.05 OR |delta-AIC| < 2                       |
+|                                                                   |
+| Meaning:                                                          |
+|   - Inclusion vs exclusion makes NEGLIGIBLE difference           |
+|   - Model is ROBUST to outlier presence                          |
+|   - No strong statistical reason to exclude                      |
+|                                                                   |
+| Example:                                                          |
+|   WITH outliers:    R2 = 0.18, AIC = 145                         |
+|   WITHOUT outliers:  R2 = 0.20, AIC = 143                         |
+|   Decision: KEEP (delta-R2 = +0.02, delta-AIC = +2)              |
+|                                                                   |
+| Interpretation:                                                   |
+|   Outliers neither help nor hurt the analysis.We keep them      |
+|   as a DEFAULT CHOICE for:                                         |
+|   - Methodological transparency (not cherry-picking data)        |
+|   - Maximum sample size                                          |
+|   - Scientific integrity                                         |
+|                                                                   |
+| Manuscript text:                                                  |
+|   'Although outliers were detected, their inclusion or           |
+|   exclusion had minimal impact on model performance              |
+|   (delta-R2 = 0.02, delta-AIC = 2).We retained all data         |
+|   points to maximize sample size and maintain analytical         |
+|   transparency.'                                                  |
++-------------------------------------------------------------------+
+
+=================================================================
+KEY DISTINCTION
+=================================================================
+
++------------------------+-----------------------------------------+
+| Decision Type          | Reason for Including Outliers           |
++------------------------+-----------------------------------------+
+| Outliers INCLUDED      | ACTIVE CHOICE:  Improves model quality   |
+|                        | Statistical evidence supports inclusion |
+|                        |                                         |
+| Outliers KEPT          | DEFAULT CHOICE: Doesn't matter          |
+|                        | Kept for transparency & sample size     |
++------------------------+-----------------------------------------+
+
+Both result in outliers being in the final model, but for
+DIFFERENT REASONS!
+
+References:
+  Barnett, V., & Lewis, T.(1994).Outliers in Statistical Data.
+    John Wiley & Sons.
+  Rousseeuw, P.J., & Hubert, M.(2011).Robust statistics for
+    outlier detection.WIREs Data Mining and Knowledge Discovery,
+    1(1), 73-79.
+
+=================================================================
+DETAILED RECOMMENDATIONS BY VARIABLE PAIR
+=================================================================
+
+=================================================================
+PAIR 1: Fibers vs Nematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use NEGBIN (EITHER (minimal difference) outliers)           |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  YES
+  Fibers outliers detected:  0 (0.0%)
+  Nematodes outliers detected: 11 (5.9%)
+Reason: Outliers detected:  Fibers (0, 0%), Nematodes (11, 5.9%)
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Nematodes zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Nematodes has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: EITHER (minimal difference)
+Reason: Minimal difference between models: ΔR² = -0.026, ΔAIC = 258.29.Use WITH outliers for transparency.
+
+Model Comparison:
+  Approach                     R2     Adj R2        AIC    p-value Signif? 
+---------------------------------------------------------------------- 
+  WITH outliers             0.078      0.068    1355.78      <.001       NO
+  WITHOUT outliers          0.053      0.047    1097.49      0.002       NO
+  Improvement (delta)      -0.026                258.29
+
+Interpretation:
+  Model is robust to outlier presence.We keep outliers for
+  transparency and to maximize sample size.
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: NEGBIN
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard NEGBIN:    AIC = 1108.70
+  Zero-Inflated negbin: AIC = 1108.70
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated negbin model superior (ΔAIC = 247.08 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: NEGBIN
+Pseudo-R2 (McFadden): 0.007
+AIC: 1108.70
+P-value: 0.005
+Statistically significant: NO
+
+
+=================================================================
+PAIR 2: Fibers vs Trematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use HURDLE_NB (N/A (No outliers detected) outliers)         |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Fibers outliers detected:  0 (0.0%)
+  Trematodes outliers detected: 0 (0.0%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Trematodes zeros:  95 (51.1%)
+  Zero-inflated:  YES
+Reason: Trematodes has 95 zeros (51.1%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: HURDLE_NB
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard HURDLE_NB:    AIC = 607.56
+  Zero-Inflated hurdle_nb: AIC = 607.56
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated hurdle_nb model superior (ΔAIC = 299.13 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: HURDLE_NB
+Pseudo-R2 (McFadden): 0.008
+AIC: 607.56
+P-value: 0.027
+Statistically significant: NO
+
+
+=================================================================
+PAIR 3: Fibers vs Total_Parasites
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use NEGBIN (N/A (No outliers detected) outliers)            |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Fibers outliers detected:  0 (0.0%)
+  Total_Parasites outliers detected: 9 (4.8%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Total_Parasites zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Total_Parasites has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: NEGBIN
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard NEGBIN:    AIC = 1172.53
+  Zero-Inflated negbin: AIC = 1172.53
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated negbin model superior (ΔAIC = 252.73 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: NEGBIN
+Pseudo-R2 (McFadden): 0.007
+AIC: 1172.53
+P-value: 0.004
+Statistically significant: NO
+
+
+=================================================================
+PAIR 4: Fragments vs Nematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Linear (EITHER (minimal difference) outliers)  |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  YES
+  Fragments outliers detected:  0 (0.0%)
+  Nematodes outliers detected: 11 (5.9%)
+Reason: Outliers detected:  Fragments (0, 0%), Nematodes (11, 5.9%)
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Nematodes zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Nematodes has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: EITHER (minimal difference)
+Reason: Minimal difference between models: ΔR² = 0.043, ΔAIC = 269.58.Use WITH outliers for transparency.
+
+Model Comparison:
+  Approach                     R2     Adj R2        AIC    p-value Signif? 
+---------------------------------------------------------------------- 
+  WITH outliers             0.007      0.002    1367.64      0.253       NO
+  WITHOUT outliers          0.050      0.044    1098.06      0.003       NO
+  Improvement (delta)       0.043                269.58
+
+Interpretation:
+  Model is robust to outlier presence.We keep outliers for
+  transparency and to maximize sample size.
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Linear
+
+Reason:  Zero-inflated model not fitted for this pair
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Linear
+R2: 0.007
+Adjusted R2: 0.002
+AIC: 1367.64
+P-value: 0.253
+Statistically significant: NO
+
+
+=================================================================
+PAIR 5: Fragments vs Trematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Linear (N/A (No outliers detected) outliers)   |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Fragments outliers detected:  0 (0.0%)
+  Trematodes outliers detected: 0 (0.0%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Trematodes zeros:  95 (51.1%)
+  Zero-inflated:  YES
+Reason: Trematodes has 95 zeros (51.1%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Linear
+
+Reason:  Zero-inflated model not fitted for this pair
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Linear
+R2: 0.012
+Adjusted R2: 0.006
+AIC: 912.58
+P-value: 0.140
+Statistically significant: NO
+
+
+=================================================================
+PAIR 6: Fragments vs Total_Parasites
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Linear (N/A (No outliers detected) outliers)   |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Fragments outliers detected:  0 (0.0%)
+  Total_Parasites outliers detected: 9 (4.8%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Total_Parasites zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Total_Parasites has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Linear
+
+Reason:  Zero-inflated model not fitted for this pair
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Linear
+R2: 0.009
+Adjusted R2: 0.004
+AIC: 1436.89
+P-value: 0.190
+Statistically significant: NO
+
+
+=================================================================
+PAIR 7: Total_MP vs Nematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use NEGBIN (EITHER (minimal difference) outliers)           |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  YES
+  Total_MP outliers detected:  0 (0.0%)
+  Nematodes outliers detected: 11 (5.9%)
+Reason: Outliers detected:  Total_MP (0, 0%), Nematodes (11, 5.9%)
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Nematodes zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Nematodes has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: EITHER (minimal difference)
+Reason: Minimal difference between models: ΔR² = -0.015, ΔAIC = 260.21.Use WITH outliers for transparency.
+
+Model Comparison:
+  Approach                     R2     Adj R2        AIC    p-value Signif? 
+---------------------------------------------------------------------- 
+  WITH outliers             0.076      0.066    1356.18      <.001       NO
+  WITHOUT outliers          0.061      0.056    1095.97      <.001       NO
+  Improvement (delta)      -0.015                260.21
+
+Interpretation:
+  Model is robust to outlier presence.We keep outliers for
+  transparency and to maximize sample size.
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: NEGBIN
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard NEGBIN:    AIC = 1108.37
+  Zero-Inflated negbin: AIC = 1108.37
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated negbin model superior (ΔAIC = 247.81 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: NEGBIN
+Pseudo-R2 (McFadden): 0.007
+AIC: 1108.37
+P-value: 0.004
+Statistically significant: NO
+
+
+=================================================================
+PAIR 8: Total_MP vs Trematodes
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use HURDLE_NB (N/A (No outliers detected) outliers)         |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Total_MP outliers detected:  0 (0.0%)
+  Trematodes outliers detected: 0 (0.0%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Trematodes zeros:  95 (51.1%)
+  Zero-inflated:  YES
+Reason: Trematodes has 95 zeros (51.1%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: HURDLE_NB
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard HURDLE_NB:    AIC = 606.87
+  Zero-Inflated hurdle_nb: AIC = 606.87
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated hurdle_nb model superior (ΔAIC = 299.26 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: HURDLE_NB
+Pseudo-R2 (McFadden): 0.009
+AIC: 606.87
+P-value: 0.018
+Statistically significant: NO
+
+
+=================================================================
+PAIR 9: Total_MP vs Total_Parasites
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use NEGBIN (N/A (No outliers detected) outliers)            |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Total_MP outliers detected:  0 (0.0%)
+  Total_Parasites outliers detected: 9 (4.8%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Total_Parasites zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Total_Parasites has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: NEGBIN
+
+Model Comparison (Standard vs Zero-Inflated):
+  Standard NEGBIN:    AIC = 1172.11
+  Zero-Inflated negbin: AIC = 1172.11
+  AIC Difference: 0.00
+
+Reason:  Zero-inflated negbin model superior (ΔAIC = 253.58 vs standard regression)
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: NEGBIN
+Pseudo-R2 (McFadden): 0.007
+AIC: 1172.11
+P-value: 0.003
+Statistically significant: NO
+
+
+=================================================================
+PAIR 10: Total_Length vs Total_Parasites
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Quadratic (N/A (No outliers detected) outliers) |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Total_Length outliers detected:  0 (0.0%)
+  Total_Parasites outliers detected: 9 (4.8%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Total_Parasites zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Total_Parasites has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Quadratic
+
+Reason:  Zero-inflated model not fitted for this pair
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Quadratic
+R2: 0.069
+Adjusted R2: 0.058
+AIC: 1427.40
+P-value: 0.001
+Statistically significant: NO
+
+
+=================================================================
+PAIR 11: Total_Weight vs Total_Parasites
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Quadratic (N/A (No outliers detected) outliers) |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Total_Weight outliers detected:  0 (0.0%)
+  Total_Parasites outliers detected: 9 (4.8%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  YES
+  Total_Parasites zeros:  32 (17.2%)
+  Zero-inflated:  YES
+Reason: Total_Parasites has 32 zeros (17.2%), exceeding Poisson expectation
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Quadratic
+
+Reason:  Zero-inflated model not fitted for this pair
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Quadratic
+R2: 0.084
+Adjusted R2: 0.074
+AIC: 1417.17
+P-value: <.001
+Statistically significant: NO
+
+
+=================================================================
+PAIR 12: Total_Length vs Total_Weight
+=================================================================
+
++-------------------------------------------------------------+
+| FINAL RECOMMENDATION                                        |
++-------------------------------------------------------------+
+| Use Standard Power (N/A (No outliers detected) outliers)    |
++-------------------------------------------------------------+
+
+STEP 1: OUTLIER DETECTION
+-----------------------------------------------------------------
+Implement outlier detection:  NO
+  Total_Length outliers detected:  0 (0.0%)
+  Total_Weight outliers detected: 0 (0.0%)
+Reason: Negligible outliers (<5%) in both variables
+
+STEP 2: ZERO-INFLATION ASSESSMENT
+-----------------------------------------------------------------
+Implement zero-inflation:  NO
+  Total_Weight zeros:  0 (0.0%)
+  Zero-inflated:  NO
+Reason: Total_Weight has acceptable zero proportion (0%)
+
+STEP 3: OUTLIER INCLUSION/EXCLUSION DECISION
+-----------------------------------------------------------------
+Decision: N/A (No outliers detected)
+Reason: Outlier detection not necessary
+
+STEP 4: FINAL MODEL SELECTION
+-----------------------------------------------------------------
+Recommended model: Standard Power
+
+Reason:  Zero-inflation not necessary
+
+SELECTED MODEL STATISTICS
+-----------------------------------------------------------------
+Model type: Power
+R2: 0.967
+Adjusted R2: 0.966
+AIC: -330.85
+P-value: <.001
+Statistically significant: YES
+
+
+================================================================= 
+SUMMARY TABLE:  ALL VARIABLE PAIRS
+================================================================= 
+
+No  Relationship                 Outliers?    ZI?          Recommended Model   
+-------------------------------------------------------------------------------- 
+1   Fibers vs Nematodes          EITHER (minimal difference) YES          NEGBIN              
+2   Fibers vs Trematodes         Not needed   YES          HURDLE_NB           
+3   Fibers vs Total_Parasites    Not needed   YES          NEGBIN              
+4   Fragments vs Nematodes       EITHER (minimal difference) YES          Standard Linear     
+5   Fragments vs Trematodes      Not needed   YES          Standard Linear     
+6   Fragments vs Total_Parasites Not needed   YES          Standard Linear     
+7   Total_MP vs Nematodes        EITHER (minimal difference) YES          NEGBIN              
+8   Total_MP vs Trematodes       Not needed   YES          HURDLE_NB           
+9   Total_MP vs Total_Parasites  Not needed   YES          NEGBIN              
+10  Total_Length vs Total_Parasites Not needed   YES          Standard Quadratic  
+11  Total_Weight vs Total_Parasites Not needed   YES          Standard Quadratic  
+12  Total_Length vs Total_Weight Not needed   NO           Standard Power      
+
+================================================================= 
+KEY FINDINGS
+================================================================= 
+
+Total variable pairs analyzed: 12
+
+Outlier Treatment:
+  - EXCLUDE outliers (improved fit): 0 pairs
+  - INCLUDE outliers (better fit): 0 pairs
+  - KEPT outliers (minimal impact): 3 pairs
+  - Not applicable: 9 pairs
+
+Zero-Inflation Treatment:
+  - Zero-inflated models recommended: 2 pairs
+  - Standard regression sufficient: 10 pairs
+
+Statistical Significance:
+  - Statistically significant relationships: 1/12 (8.3%)
+  - Non-significant relationships: 11/12
+
+=================================================================
+END OF RECOMMENDATIONS REPORT
+=================================================================

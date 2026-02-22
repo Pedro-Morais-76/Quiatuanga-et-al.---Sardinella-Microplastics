@@ -1,0 +1,172 @@
+=================================================================
+OUTLIER DETECTION AND ZERO-INFLATION ANALYSIS
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+Species: Sardinella maderensis
+Data file: MP_Parasites_SM_SA_2026.xlsx
+
+=================================================================
+
+METHODOLOGY
+-----------------------------------------------------------------
+Outlier Detection Methods:
+
+1.IQR Method (Interquartile Range):
+   Tukey, J.W.(1977).Exploratory Data Analysis.Addison-Wesley.
+   - Outliers: values < Q1 - 1.5*IQR or > Q3 + 1.5*IQR
+   - Most robust for biological data with skewed distributions
+
+2.MAD Method (Median Absolute Deviation):
+   Leys et al.(2013).Journal of Experimental Social Psychology, 49(4), 764-766.
+   - Modified Z-score threshold: |Z| > 3.5
+   - More robust to extreme outliers than standard deviation
+
+Conservative Approach:
+   - Only values flagged by BOTH methods are considered outliers
+   - Two separate analyses conducted:
+     A) WITH outliers (included in regression calculations)
+     B) WITHOUT outliers (excluded from regression calculations)
+   - ALL plots show outliers marked in red
+
+Zero-Inflation Assessment:
+   Lambert, D.(1992).Technometrics, 34(1), 1-14.
+   - Compares observed proportion of zeros to expected (Poisson)
+   - Zero-inflated if observed > expected + 10% tolerance
+
+=================================================================
+
+SAMPLE SIZE SUMMARY
+-----------------------------------------------------------------
+Total sample size: 98
+Outliers identified: 3
+Clean sample size: 95
+Proportion retained: 96.94%
+
+Outlier row indices: 63, 93, 98
+
+=================================================================
+
+OUTLIER DETECTION RESULTS BY VARIABLE
+-----------------------------------------------------------------
+
+Variable: Fibers
+  Outliers detected (IQR method): 3
+  Outliers detected (MAD method): 3
+  Outliers detected (BOTH methods): 3
+  Outlier values: 11, 15, 35
+  Outlier row indices: 63, 93, 98
+
+Variable: Fragments
+  Outliers detected (IQR method): 14
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+Variable: Nematodes
+  Outliers detected (IQR method): 3
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+Variable: Trematodes
+  Outliers detected (IQR method): 13
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+Variable: Total_Parasites
+  Outliers detected (IQR method): 2
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+Variable: Total_MP
+  Outliers detected (IQR method): 3
+  Outliers detected (MAD method): 1
+  Outliers detected (BOTH methods): 1
+  Outlier values: 35
+  Outlier row indices: 98
+
+Variable: Total_Length
+  Outliers detected (IQR method): 0
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+Variable: Total_Weight
+  Outliers detected (IQR method): 0
+  Outliers detected (MAD method): 0
+  Outliers detected (BOTH methods): 0
+
+=================================================================
+
+ZERO-INFLATION ANALYSIS
+-----------------------------------------------------------------
+
+Variable: Fibers
+  Total observations: 98
+  Number of zeros: 42
+  Proportion of zeros: 42.86%
+  Expected proportion (Poisson): 12.6%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Fragments
+  Total observations: 98
+  Number of zeros: 84
+  Proportion of zeros: 85.71%
+  Expected proportion (Poisson): 69.97%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Nematodes
+  Total observations: 98
+  Number of zeros: 35
+  Proportion of zeros: 35.71%
+  Expected proportion (Poisson): 0.04%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Trematodes
+  Total observations: 98
+  Number of zeros: 55
+  Proportion of zeros: 56.12%
+  Expected proportion (Poisson): 12.47%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Total_Parasites
+  Total observations: 98
+  Number of zeros: 35
+  Proportion of zeros: 35.71%
+  Expected proportion (Poisson): 0.01%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Total_MP
+  Total observations: 98
+  Number of zeros: 32
+  Proportion of zeros: 32.65%
+  Expected proportion (Poisson): 8.82%
+  Zero-inflated: YES
+  Recommendation: Consider zero-inflated models
+  Zuur et al.(2009).Mixed Effects Models.Springer.
+
+Variable: Total_Length
+  Total observations: 98
+  Number of zeros: 0
+  Proportion of zeros: 0%
+  Expected proportion (Poisson): 0%
+  Zero-inflated: NO
+
+Variable: Total_Weight
+  Total observations: 98
+  Number of zeros: 0
+  Proportion of zeros: 0%
+  Expected proportion (Poisson): 0%
+  Zero-inflated: NO
+
+=================================================================

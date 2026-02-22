@@ -1,0 +1,10 @@
+=================================================================
+TABLE 8: PARASITE_TYPE_DISTRIBUTION
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	Total_Nematods	Total_Trematods	Total_Parasites	Pct_Nematods	Pct_Trematods
+S. aurita	1307	288	1595	81.9	18.1
+S. maderensis	766	204	970	79	21
+
+=================================================================

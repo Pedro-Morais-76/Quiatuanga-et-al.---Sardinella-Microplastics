@@ -1,0 +1,10 @@
+=================================================================
+TABLE 6: MICROPLASTIC_TYPE_DISTRIBUTION
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	Total_Fibers	Total_Fragments	Total_MP	Pct_Fibers	Pct_Fragments
+S. aurita	451	9	460	98	2
+S. maderensis	203	35	238	85.3	14.7
+
+=================================================================

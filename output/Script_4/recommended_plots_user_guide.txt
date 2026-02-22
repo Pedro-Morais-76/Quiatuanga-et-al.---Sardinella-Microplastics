@@ -1,0 +1,77 @@
+=================================================================
+RECOMMENDED APPROACH PLOTS - USER GUIDE
+=================================================================
+
+Date: 2026-01-16
+Analyst: Pedro-Morais-76
+
+=================================================================
+OVERVIEW
+=================================================================
+
+These plots represent the BEST ANALYTICAL APPROACH for each
+variable pair, based on the systematic evaluation in STEP 4.
+
+Files generated:
+  - microplastic_parasite_SM_recommended_approach.tiff
+  - microplastic_parasite_SA_recommended_approach.tiff
+
+=================================================================
+PLOT INTERPRETATION
+=================================================================
+
+Visual Elements:
+  • Gray points: Normal observations
+  • Red points: Outliers (always shown for transparency)
+  • Regression line: Based on recommended model
+  • Shaded area: 95% confidence interval
+
+Subtitle Information (below each plot title):
+  - Model type (e.g., Linear, Quadratic, ZIP, ZINB)
+  - Adjusted R² value
+  - p-value
+  - Outlier treatment status
+
+Outlier Treatment Annotations:
+  'No outliers':
+    - No outliers detected for this variable pair
+    - All data used in regression
+
+  'Outliers excluded (n=X)':
+    - Red points shown but NOT used in regression
+    - Regression line calculated without outliers
+    - Excluding improved model fit significantly
+
+  'Outliers included (n=X)':
+    - Red points shown AND used in regression
+    - Regression line calculated with all data
+    - Including outliers provides better model
+
+  'Outliers kept (n=X, minimal impact)':
+    - Red points shown AND used in regression
+    - Inclusion/exclusion made minimal difference
+    - Kept for transparency and sample size
+
+=================================================================
+RECOMMENDATIONS FOR MANUSCRIPT
+=================================================================
+
+For publication, we recommend:
+
+MAIN FIGURES:
+  Use the RECOMMENDED APPROACH plots
+  (microplastic_parasite_SM/SA_recommended_approach.tiff)
+
+SUPPLEMENTARY MATERIALS:
+  Include WITH and WITHOUT outliers plots to show:
+  - Transparency in data treatment
+  - Robustness of findings
+  - Sensitivity to outliers
+
+METHODS SECTION:
+  Cite:  'best_approach_recommendations_[species].txt'
+  Explain decision criteria for each variable pair
+
+=================================================================
+END OF USER GUIDE
+=================================================================

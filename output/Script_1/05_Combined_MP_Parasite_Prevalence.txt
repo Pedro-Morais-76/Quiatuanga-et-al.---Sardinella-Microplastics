@@ -1,0 +1,10 @@
+=================================================================
+TABLE 5: COMBINED_MP_PARASITE_PREVALENCE
+=================================================================
+Generated: 2026-02-21 19:06:50
+
+Species	Count_With both	Count_With one	Count_Without both	Percentage_With both	Percentage_With one	Percentage_Without both
+S. aurita	125	43	18	67.2	23.1	9.7
+S. maderensis	63	3	32	64.3	3.1	32.7
+
+=================================================================
